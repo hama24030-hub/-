@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浜田高校オープンスクール 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            background-color: #f7fbfd;
+            color: #333;
+        }
+        .header-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://placehold.co/1920x600/FF5A5F/ffffff?text=');
+            background-position: center;
+            background-size: cover;
+            position: relative;
+        }
+        .cta-button {
+            background-color: #FFC107;
+            transition: transform 0.2s ease-in-out;
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+            background-color: #e4ae06;
+        }
+        .section-title {
+            position: relative;
+        }
+        .section-title::before {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: #FFC107;
+            border-radius: 9999px;
+        }
+        .profile-card img {
+            object-fit: cover;
+            object-position: center;
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+        }
+        .profile-card img:hover {
+            transform: scale(1.05);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 80%;
+            max-height: 80%;
+            border-radius: 12px;
+        }
+        .close-button {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .highlight-text {
+            background-color: #f8e592;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Header Section -->
+    <header class="header-bg text-white py-8 px-4 shadow-lg">
+        <div class="container mx-auto flex flex-col sm:flex-row items-center justify-between text-center sm:text-left">
+            <div class="flex items-center mb-4 sm:mb-0">
+                <!-- 校章のロゴ -->
+                <img src="https://i.imgur.com/k6lPqS6.png" alt="浜田高校 校章" class="w-16 h-16 mr-4">
+                <div>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight tracking-wide">
+                        浜田高校 オープンスクール
+                    </h1>
+                    <p class="text-lg sm:text-xl font-light">
+                        あなたの未来を、見つけよう。
+                    </p>
+                </div>
+            </div>
+            <div class="text-center sm:text-right">
+                <p class="text-xl sm:text-2xl md:text-3xl font-bold mb-2 animate-pulse">
+                    10月4日 (土) 開催！
+                </p>
+                <a href="#registration" class="cta-button inline-block text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl">
+                    参加申し込みはこちら！
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12 md:py-16">
+
+        <!-- Introduction Section -->
+        <section class="mb-16">
+            <h2 class="section-title text-3xl font-bold text-center mb-10">オープンスクールの魅力</h2>
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="bg-white p-6 rounded-2xl shadow-md transform hover:scale-105 transition duration-300">
+                    <div class="text-5xl mb-4 text-[#FF5A5F]">🏫</div>
+                    <h3 class="font-bold text-xl mb-2">浜高の雰囲気を体感！</h3>
+                    <p class="text-gray-600">
+                        「なんだか楽しそう！」と感じたら、きっとそれは本当の浜高です。実際に来て、学校の温かい雰囲気を肌で感じてみよう！
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-md transform hover:scale-105 transition duration-300">
+                    <div class="text-5xl mb-4 text-[#4A90E2]">🤝</div>
+                    <h3 class="font-bold text-xl mb-2">先輩たちとホンネで交流！</h3>
+                    <p class="text-gray-600">
+                        在校生による学校紹介や、座談会形式の交流会を開催します。勉強のこと、部活のこと、何でも気軽に聞いてみよう！
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-md transform hover:scale-105 transition duration-300">
+                    <div class="text-5xl mb-4 text-[#FFC107]">✏️</div>
+                    <h3 class="font-bold text-xl mb-2">授業を体験してみよう！</h3>
+                    <p class="text-gray-600">
+                        高校の授業ってどんな感じ？ 興味のある授業を体験して、高校生活のイメージを膨らませてみよう！
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Time Schedule Section -->
+        <section class="mb-16">
+            <h2 class="section-title text-3xl font-bold text-center mb-10">タイムスケジュール</h2>
+            <div class="bg-white p-8 rounded-2xl shadow-md max-w-2xl mx-auto">
+                <p class="text-center text-gray-700 mb-6 font-bold text-lg">日程：2025年10月4日 (土)</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left table-auto border-collapse">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="p-4 border border-gray-300 rounded-tl-lg">時間</th>
+                                <th class="p-4 border border-gray-300">内容</th>
+                                <th class="p-4 border border-gray-300 rounded-tr-lg">備考</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-4 border border-gray-300">8:30〜9:15</td>
+                                <td class="p-4 border border-gray-300">受付</td>
+                                <td class="p-4 border border-gray-300">体育館玄関前</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="p-4 border border-gray-300">9:15〜9:45</td>
+                                <td class="p-4 border border-gray-300">開校式・学校概要説明</td>
+                                <td class="p-4 border border-gray-300">体育館</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 border border-gray-300">10:00〜10:50</td>
+                                <td class="p-4 border border-gray-300">体験授業 (1限目)</td>
+                                <td class="p-4 border border-gray-300">各教室</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="p-4 border border-gray-300">11:00〜11:50</td>
+                                <td class="p-4 border border-gray-300">体験授業 (2限目)</td>
+                                <td class="p-4 border border-gray-300">各教室</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 border border-gray-300">12:00〜12:45</td>
+                                <td class="p-4 border border-gray-300">昼食・休憩</td>
+                                <td class="p-4 border border-gray-300">購買部、食堂、各自持参</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="p-4 border border-gray-300">12:55〜13:40</td>
+                                <td class="p-4 border border-gray-300">部活動見学・個別相談</td>
+                                <td class="p-4 border border-gray-300">各部活動場所、会議室</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 border border-gray-300 rounded-bl-lg">13:40〜13:50</td>
+                                <td class="p-4 border border-gray-300">閉会式</td>
+                                <td class="p-4 border border-gray-300 rounded-br-lg">体育館</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teacher Profiles Section -->
+        <section class="mb-16">
+            <h2 class="section-title text-3xl font-bold text-center mb-10">授業体験の先生紹介</h2>
+            <p class="text-center text-gray-700 mb-8">
+                オープンスクールで皆さんに授業体験をしていただく先生方です。個性豊かな先生たちと、浜高の学びを体験してみよう！
+            </p>
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
+                <!-- 国語 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md profile-card text-center">
+                    <img src="https://placehold.co/200x200/4A90E2/ffffff?text=Teacher+A" alt="Teacher A" class="w-full h-48 rounded-lg mb-4 mx-auto" data-modal="modal-teacher-1">
+                    <h3 class="font-bold text-xl mb-1">山田 先生</h3>
+                    <p class="text-gray-600 font-medium mb-2">担当教科：国語</p>
+                    <p class="text-gray-500 text-sm">
+                        文章の面白さ、言葉の奥深さを一緒に探求しましょう。皆さんと会えるのを楽しみにしています！
+                    </p>
+                </div>
+                <!-- 数学 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md profile-card text-center">
+                    <img src="https://placehold.co/200x200/FF5A5F/ffffff?text=Teacher+B" alt="Teacher B" class="w-full h-48 rounded-lg mb-4 mx-auto" data-modal="modal-teacher-2">
+                    <h3 class="font-bold text-xl mb-1">佐藤 先生</h3>
+                    <p class="text-gray-600 font-medium mb-2">担当教科：数学</p>
+                    <p class="text-gray-500 text-sm">
+                        数学はパズルみたいで楽しいんです。苦手意識がある人も大丈夫！一緒に解いてみましょう。
+                    </p>
+                </div>
+                <!-- 英語 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md profile-card text-center">
+                    <img src="https://placehold.co/200x200/FFC107/ffffff?text=Teacher+C" alt="Teacher C" class="w-full h-48 rounded-lg mb-4 mx-auto" data-modal="modal-teacher-3">
+                    <h3 class="font-bold text-xl mb-1">田中 先生</h3>
+                    <p class="text-gray-600 font-medium mb-2">担当教科：英語</p>
+                    <p class="text-gray-500 text-sm">
+                        英語を話す楽しさを体験しませんか？世界が広がる瞬間を一緒に感じましょう！
+                    </p>
+                </div>
+                <!-- 地理 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md profile-card text-center">
+                    <img src="https://placehold.co/200x200/4CAF50/ffffff?text=Teacher+E" alt="Teacher E" class="w-full h-48 rounded-lg mb-4 mx-auto" data-modal="modal-teacher-5">
+                    <h3 class="font-bold text-xl mb-1">加藤 先生</h3>
+                    <p class="text-gray-600 font-medium mb-2">担当教科：地理</p>
+                    <p class="text-gray-500 text-sm">
+                        地図は世界の宝箱です。一緒に世界の謎を解き明かし、地理の楽しさに触れてみましょう！
+                    </p>
+                </div>
+                <!-- 物理 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md profile-card text-center">
+                    <img src="https://placehold.co/200x200/9C27B0/ffffff?text=Teacher+F" alt="Teacher F" class="w-full h-48 rounded-lg mb-4 mx-auto" data-modal="modal-teacher-6">
+                    <h3 class="font-bold text-xl mb-1">林 先生</h3>
+                    <p class="text-gray-600 font-medium mb-2">担当教科：物理</p>
+                    <p class="text-gray-500 text-sm">
+                        日常に潜む物理の法則を見つけ出す授業です。身近な現象が科学で解き明かされる感動を体験しよう！
+                    </p>
+                </div>
+                <!-- 化学 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md profile-card text-center">
+                    <img src="https://placehold.co/200x200/FF9800/ffffff?text=Teacher+G" alt="Teacher G" class="w-full h-48 rounded-lg mb-4 mx-auto" data-modal="modal-teacher-7">
+                    <h3 class="font-bold text-xl mb-1">山本 先生</h3>
+                    <p class="text-gray-600 font-medium mb-2">担当教科：化学</p>
+                    <p class="text-gray-500 text-sm">
+                        化学は魔法のようです。色が変わったり、熱が出たり、驚きの実験で化学の世界へようこそ！
+                    </p>
+                </div>
+                <!-- 生物 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md profile-card text-center">
+                    <img src="https://placehold.co/200x200/00BCD4/ffffff?text=Teacher+H" alt="Teacher H" class="w-full h-48 rounded-lg mb-4 mx-auto" data-modal="modal-teacher-8">
+                    <h3 class="font-bold text-xl mb-1">中村 先生</h3>
+                    <p class="text-gray-600 font-medium mb-2">担当教科：生物</p>
+                    <p class="text-gray-500 text-sm">
+                        身の回りの生き物たちの不思議に迫ります。生命の神秘を一緒に探求してみませんか？
+                    </p>
+                </div>
+                <!-- 美術 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md profile-card text-center">
+                    <img src="https://placehold.co/200x200/E91E63/ffffff?text=Teacher+I" alt="Teacher I" class="w-full h-48 rounded-lg mb-4 mx-auto" data-modal="modal-teacher-9">
+                    <h3 class="font-bold text-xl mb-1">渡辺 先生</h3>
+                    <p class="text-gray-600 font-medium mb-2">担当教科：美術</p>
+                    <p class="text-gray-500 text-sm">
+                        絵を描くこと、色を塗ること、ものをつくることの楽しさを体験しましょう。あなたの個性を輝かせてください！
+                    </p>
+                </div>
+                <!-- 情報 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md profile-card text-center">
+                    <img src="https://placehold.co/200x200/607D8B/ffffff?text=Teacher+J" alt="Teacher J" class="w-full h-48 rounded-lg mb-4 mx-auto" data-modal="modal-teacher-10">
+                    <h3 class="font-bold text-xl mb-1">小林 先生</h3>
+                    <p class="text-gray-600 font-medium mb-2">担当教科：情報</p>
+                    <p class="text-gray-500 text-sm">
+                        プログラミングって難しい？ いいえ、未来を創るための楽しいツールです。一緒に論理的な思考力を磨きましょう！
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Club Activities Section -->
+        <section class="mb-16">
+            <h2 class="section-title text-3xl font-bold text-center mb-10">部活動紹介</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+                <!-- Baseball -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                    <iframe width="100%" height="150" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <p class="text-sm font-bold p-2">野球部</p>
+                </div>
+                <!-- Volleyball -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                    <iframe width="100%" height="150" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <p class="text-sm font-bold p-2">バレー部</p>
+                </div>
+                <!-- Tennis -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                    <iframe width="100%" height="150" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <p class="text-sm font-bold p-2">テニス部</p>
+                </div>
+                <!-- Soccer -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                    <iframe width="100%" height="150" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <p class="text-sm font-bold p-2">サッカー部</p>
+                </div>
+                <!-- Basketball -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                    <iframe width="100%" height="150" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <p class="text-sm font-bold p-2">バスケ部</p>
+                </div>
+                <!-- Table Tennis -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                    <iframe width="100%" height="150" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <p class="text-sm font-bold p-2">卓球部</p>
+                </div>
+                <!-- Gymnastics -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                    <iframe width="100%" height="150" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <p class="text-sm font-bold p-2">体操部</p>
+                </div>
+                <!-- Track and Field -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                    <iframe width="100%" height="150" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <p class="text-sm font-bold p-2">陸上部</p>
+                </div>
+                <!-- Judo -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                    <iframe width="100%" height="150" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <p class="text-sm font-bold p-2">柔道部</p>
+                </div>
+                <!-- Kendo -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                    <iframe width="100%" height="150" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <p class="text-sm font-bold p-2">剣道部</p>
+                </div>
+                <!-- Archery -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                    <iframe width="100%" height="150" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <p class="text-sm font-bold p-2">弓道部</p>
+                </div>
+                <!-- Brass Band -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                    <iframe width="100%" height="150" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <p class="text-sm font-bold p-2">吹奏楽部</p>
+                </div>
+                <!-- Calligraphy -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                    <iframe width="100%" height="150" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <p class="text-sm font-bold p-2">書道部</p>
+                </div>
+                <!-- Chorus -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                    <iframe width="100%" height="150" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <p class="text-sm font-bold p-2">合唱部</p>
+                </div>
+                <!-- Art -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                    <iframe width="100%" height="150" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <p class="text-sm font-bold p-2">美術部</p>
+                </div>
+                <!-- Broadcasting -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                    <iframe width="100%" height="150" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <p class="text-sm font-bold p-2">放送部</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Present Section -->
+        <section class="mb-16">
+            <h2 class="section-title text-3xl font-bold text-center mb-10">参加者特典</h2>
+            <div class="bg-white p-8 rounded-2xl shadow-md text-center">
+                <div class="text-7xl mb-4 animate-bounce">🎁</div>
+                <h3 class="font-bold text-2xl mb-2 text-[#4A90E2]">
+                    参加者全員に「浜高せんべい」をプレゼント！
+                </h3>
+                <p class="text-gray-600 max-w-lg mx-auto">
+                    オープンスクールに参加してくれた皆さん全員に、浜田高校オリジナルの「浜高せんべい」をプレゼントします。お土産にどうぞ！
+                </p>
+            </div>
+        </section>
+
+        <!-- Registration Section -->
+        <section id="registration" class="bg-[#e6f2ff] p-8 rounded-2xl shadow-md">
+            <h2 class="section-title text-3xl font-bold text-center mb-8">参加申し込み</h2>
+            <p class="text-center text-gray-700 mb-6">
+                以下のフォームから、必要事項をご入力の上お申し込みください。<br class="block sm:hidden">ご参加をお待ちしております！
+            </p>
+            <form class="max-w-xl mx-auto space-y-4">
+                <div>
+                    <label for="name" class="block text-gray-700 font-medium mb-1">氏名</label>
+                    <input type="text" id="name" name="name" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4A90E2]" placeholder="例：山田 太郎">
+                </div>
+                <div>
+                    <label for="school" class="block text-gray-700 font-medium mb-1">中学校名</label>
+                    <input type="text" id="school" name="school" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4A90E2]" placeholder="例：浜田市立第一中学校">
+                </div>
+                <div>
+                    <label for="email" class="block text-gray-700 font-medium mb-1">メールアドレス</label>
+                    <input type="email" id="email" name="email" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4A90E2]" placeholder="例：example@example.com">
+                </div>
+                <div>
+                    <label for="message" class="block text-gray-700 font-medium mb-1">メッセージ・質問など (任意)</label>
+                    <textarea id="message" name="message" rows="4" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4A90E2]" placeholder="質問や伝えたいことがあればご記入ください。"></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="cta-button text-white font-bold py-3 px-12 rounded-full shadow-lg hover:shadow-xl">
+                        申し込む
+                    </button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white text-center py-6 mt-12">
+        <p>&copy; 2025 浜田高校. All Rights Reserved.</p>
+    </footer>
+
+    <!-- The Modal -->
+    <div id="modal-teacher-1" class="modal">
+        <span class="close-button">&times;</span>
+        <img class="modal-content" src="https://placehold.co/800x600/4A90E2/ffffff?text=授業の様子+(国語)">
+    </div>
+    <div id="modal-teacher-2" class="modal">
+        <span class="close-button">&times;</span>
+        <img class="modal-content" src="https://placehold.co/800x600/FF5A5F/ffffff?text=授業の様子+(数学)">
+    </div>
+    <div id="modal-teacher-3" class="modal">
+        <span class="close-button">&times;</span>
+        <img class="modal-content" src="https://placehold.co/800x600/FFC107/ffffff?text=授業の様子+(英語)">
+    </div>
+    <div id="modal-teacher-5" class="modal">
+        <span class="close-button">&times;</span>
+        <img class="modal-content" src="https://placehold.co/800x600/4CAF50/ffffff?text=授業の様子+(地理)">
+    </div>
+    <div id="modal-teacher-6" class="modal">
+        <span class="close-button">&times;</span>
+        <img class="modal-content" src="https://placehold.co/800x600/9C27B0/ffffff?text=授業の様子+(物理)">
+    </div>
+    <div id="modal-teacher-7" class="modal">
+        <span class="close-button">&times;</span>
+        <img class="modal-content" src="https://placehold.co/800x600/FF9800/ffffff?text=授業の様子+(化学)">
+    </div>
+    <div id="modal-teacher-8" class="modal">
+        <span class="close-button">&times;</span>
+        <img class="modal-content" src="https://placehold.co/800x600/00BCD4/ffffff?text=授業の様子+(生物)">
+    </div>
+    <div id="modal-teacher-9" class="modal">
+        <span class="close-button">&times;</span>
+        <img class="modal-content" src="https://placehold.co/800x600/E91E63/ffffff?text=授業の様子+(美術)">
+    </div>
+    <div id="modal-teacher-10" class="modal">
+        <span class="close-button">&times;</span>
+        <img class="modal-content" src="https://placehold.co/800x600/607D8B/ffffff?text=授業の様子+(情報)">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const profileImages = document.querySelectorAll('.profile-card img');
+            profileImages.forEach(img => {
+                img.onclick = function() {
+                    const modalId = this.getAttribute('data-modal');
+                    const modal = document.getElementById(modalId);
+                    modal.style.display = "flex";
+                }
+            });
+
+            const closeButtons = document.querySelectorAll('.close-button');
+            closeButtons.forEach(button => {
+                button.onclick = function() {
+                    const modal = this.parentElement;
+                    modal.style.display = "none";
+                }
+            });
+
+            window.onclick = function(event) {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    if (event.target == modal) {
+                        modal.style.display = "none";
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
